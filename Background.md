@@ -40,6 +40,17 @@
     * Absolute Published Catalog (in links + assets all links are absolute)
     * Relative Published Catalog: Self-contained Catalogs with absolute self link at the root
 
+## Harvesting
+
+> It should be noted that a Catalog does not have to link back to all the other Catalogs
+that point to it. Thus a published root catalog might be a sub-catalog of someone
+else's structure. The goal is for data providers to publish all the information and
+links they want to, while also encouraging a natural web of information to arise as
+Catalogs and Items are linked to across the web.
+</WRAP>
+
+=> this means, that it is encouraged to "harvest" and it is fine when links leave the own STAC Catalog. For absolute links this works out-of-the-box, for relative links it would be necessary to change them into absolute links. Recursive harvesting would also be possible but we want to store as little external information as possible.
+
 ## Further Reading: ##
   * STAC specification:
     * [Overview](https://github.com/radiantearth/stac-spec/blob/master/overview.md) <- recommended!
