@@ -40,3 +40,15 @@
 # Misc
 * Add config option for initial STAC Catalog references
 * Storing some information in the redis db is necessary, because to retrieve base information about e.g. ~50 STAC catalogs on the fly in one request would not be feasable
+
+# GRASSDB in STAC
+
+| /-catalog  | catalog    | catalog  | collection     | collection           |
+| - | - | -  | - | - |
+| sentinel-2 | | | |
+| landsat-8  | | | |
+| grassdb    | location 1 | mapset 1 | raster_layer 1 | strds_raster_layer 1 |
+|            | location 2 | mapset 2 | raster_layer 2 | |
+|            | location 3 | mapset 3 | strds 1        | |
+
+
