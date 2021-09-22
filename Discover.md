@@ -26,6 +26,7 @@
 # Endpoints `/stac/collections` and `/stac/collections/<collection_id>`
 * HTTP GET
   * returns a list of all already registered STAC collections/ a single collection (with description, temporal & spatial extent, ...)
+  * It should return all information needed by openEO, eg https://openeo-loose.mundialis.de/api/v1.0/collections
   * Datamodel see here: https://openeo.org/documentation/1.0/developers/api/reference.html#operation/list-collections
     * Further "content extensions" exist (for datacube, EO, SAR; Pointcloud, single file, ..)
     * Here as well: preferred to request original STAC instance and adjust URLs, instead of caching everything. But if Schemata exist in python, they can be validated
