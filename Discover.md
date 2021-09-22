@@ -9,7 +9,8 @@
 * HTTP POST
   * API endpoint within actinia. Receives parameters "stac_url" + "stac_instance_id" in post body
   * stac_url can be any URL contained in a STAC catalog
-  * actinia finds out, which type it is and registers collection(s)
+  * at first, stac_url needs to be a link to a collection
+  * later, actinia finds out, which type it is and registers collection(s)
     * for item => superior collection
     * for catalog => follow child links 1x, if they are a collection, it will be registered
     * for collection => collection
