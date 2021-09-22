@@ -73,4 +73,17 @@ an aggregation of data, and doesn't require links down to sub-catalogs and Items
 as Items. OpenEO and Google Earth Engine are two examples that only use STAC
 collections, ..
 
+# STAC API recommendations
+* data discovery as in openeo (STAC + OGC features)
+  * GET /collections
+  * GET /collections/{collection_id}
+* STAC full implementation, **not** in openeo
+  * GET /collections/{collectionId}/items
+  * GET /collections/{collectionId}/items/{featureId}
+  * POST /search
+  * GET /search
+* examples:
+  * root / collections / example_collection / items / my_item / my_item.json
+  * [[s3://sentinel-s2-l2a-catalog/tiles/35/V/MK/2018/6/5/0/sentinel2-sample.json]]
+
 
