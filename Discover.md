@@ -1,0 +1,40 @@
+> concept (80/100)
+
+# General
+* First, only external STAC catalogs should be referenced (for usage with openeo-grassgis-driver)
+* Later, the data inside the grassdb should be exposed via STAC as well
+* No complete catalogs should be cached - better a reference to the original STAC instance should be requested and links adjusted
+
+# Endpoint `/stac`
+* HTTP POST
+  * API endpoint within actinia. Receives parameters "stac_url" + "stac_instance_id" in post body
+  * stac_url can be any URL contained in a STAC catalog
+  * actinia finds out, which type it is and registers collection(s)
+    * for item => superior collection
+    * for catalog => follow child links 1x, if they are a collection, it will be registered
+    * for collection => collection
+    * collection_id will be read and stored
+    * how to find out type?
+      * Item = type feature, from 1.0.0 type collection / catalog possible as well
+      * before 1.0.0: if licenes + extent exists => collection, else catalog
+      * see [best-practices.md#how-to-differentiate-stac-files](https://github.com/radiantearth/stac-spec/blob/master/best-practices.md#how-to-differentiate-stac-files)
+  * needed information are stored in redis (collections with id, url, openeoID? see below)
+  * If already exists, remove old references and store again "refresh"
+  * HTTP DELETE also removes all references to a STAC instance. WARNING: if collection URL, then only delete collection URL. TODO: design more finely.
+
+# Endpoints `/stac/collections` and `/stac/collections/<collection_id>`
+* HTTP GET
+  * returns a list of all already registered STAC collections/ a single collection (with description, temporal & spatial extent, ...)
+  * Datamodel see here: https://openeo.org/documentation/1.0/developers/api/reference.html#operation/list-collections
+    * Further "content extensions" exist (for datacube, EO, SAR; Pointcloud, single file, ..)
+    * Here as well: preferred to request original STAC instance and adjust URLs, instead of caching everything. But if Schemata exist in python, they can be validated
+
+# Naming convention
+  * actinia registers all collections as STRDS = openEO collections
+  * Does the datatype needs to be checked? For STAC it is always spatial + temporal + raster. Vector data is not encouraged but could be referenced theoretically
+  * stac.stac_instance_id.strds.collection_id (analogues to openeo collection name, e.g. latlong_wgs84.modis_ndvi_global.strds.ndvi_16_5600m)
+  
+
+# Misc
+* Add config option for initial STAC Catalog references
+* Storing some information in the redis db is necessary, because to retrieve base information about e.g. ~50 STAC catalogs on the fly in one request would not be feasable
