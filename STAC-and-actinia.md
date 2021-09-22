@@ -15,3 +15,9 @@
 * openeo-grassgis-driver uses collectionname + filter and passes this to actinia for processing (as it is now)
 * actinia (plugin) finds the fitting items out of this information
 * actinia (plugin) passes information about where the data is to GRASS GIS - so no STAC support in GRASS GIS but usage of existing import modules to process data
+
+# Detailed plan
+* 1. [Discover](../Discover)
+* 2. [Filter](../Filter)
+* 3. [Read](../Read)
+* 4. [Result](../Result)
