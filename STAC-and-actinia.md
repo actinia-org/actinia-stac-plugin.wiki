@@ -17,7 +17,7 @@
 * actinia (plugin) passes information about where the data is to GRASS GIS - so no STAC support in GRASS GIS but usage of existing import modules to process data
 
 # Detailed plan
-* 1. [Discover](../Discover)
-* 2. [Filter](../Filter)
-* 3. [Read](../Read)
-* 4. [Result](../Result)
+* 1. [Discover](Discover)
+* 2. [Filter](Filter)
+* 3. [Read](Read)
+* 4. [Result](Result)
