@@ -3,6 +3,7 @@
 # Decisions for prototypical implementation
 * location in which to calculate is determined by `load_collection` process from openEO, or user depending on which endpoint is called
 * actinia is responsible for reading in the needed collections, applying filters (space + time) to collect needed items and create the process chain for GRASS GIS
+* see more details for filters [here](https://github.com/mundialis/actinia-stac-plugin/wiki/2-Filter). It is necessary to support the filters first which reduce data size best
 * no development is needed in GRASS GIS
 * r.in.gdal will be used for all imports. actinia will pass information (data location, bands, extent, ...)
 * single scenes are registered directly as STRDS (no mosaic for prototype)
