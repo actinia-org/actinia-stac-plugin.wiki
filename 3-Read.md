@@ -6,7 +6,7 @@
 * see more details for filters [here](https://github.com/mundialis/actinia-stac-plugin/wiki/2-Filter). It is necessary to support the filters first which reduce data size best
 * no development is needed in GRASS GIS
 * r.in.gdal will be used for all imports. actinia will pass information (data location, bands, extent, ...)
-* single scenes are registered directly as STRDS (no mosaic for prototype)
+* single scenes are registered directly as STRDS (no mosaic for prototype) -> no real difference for the user, it might take longer and use more storgae space
 
 # Implementation in actinia
 * STAC will be a new type for importer (`import_descr`)
