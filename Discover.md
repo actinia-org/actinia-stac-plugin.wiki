@@ -19,13 +19,13 @@
       * Item = type feature, from 1.0.0 type collection / catalog possible as well
       * before 1.0.0: if licenes + extent exists => collection, else catalog
       * see [best-practices.md#how-to-differentiate-stac-files](https://github.com/radiantearth/stac-spec/blob/master/best-practices.md#how-to-differentiate-stac-files)
-  * needed information are stored in redis (collections with id, url, openeoID? see below)
+  * needed information are stored in redis (stac-instance-id, collections with id, url, openeoID see below in [Naming Convention](https://github.com/mundialis/actinia-stac-plugin/wiki/Discover#naming-convention)
   * If already exists, remove old references and store again "refresh"
   * HTTP DELETE also removes all references to a STAC instance. WARNING: if collection URL, then only delete collection URL. TODO: design more finely.
 
 # Endpoints `/stac/collections` and `/stac/collections/<collection_id>`
 * HTTP GET
-  * returns a list of all already registered STAC collections/ a single collection (with description, temporal & spatial extent, ...)
+  * returns a list of all already registered STAC collections / a single collection (with description, temporal & spatial extent, ...)
   * It should return all information needed by openEO, eg https://openeo-loose.mundialis.de/api/v1.0/collections
   * Datamodel see here: https://openeo.org/documentation/1.0/developers/api/reference.html#operation/list-collections
     * Further "content extensions" exist (for datacube, EO, SAR; Pointcloud, single file, ..)
@@ -34,7 +34,7 @@
 # Naming convention
   * actinia registers all collections as STRDS = openEO collections
   * Does the datatype needs to be checked? For STAC it is always spatial + temporal + raster. Vector data is not encouraged but could be referenced theoretically
-  * stac.stac-instance-id.strds.stac-collection-id (analogues to openeo collection name, e.g. latlong_wgs84.modis_ndvi_global.strds.ndvi_16_5600m)
+  * `stac.<stac-instance-id>.strds.<stac-collection-id>` Example: stac.element84.strds.sentinel-s2-l2a-cogs (analogues to openeo collection name, e.g. latlong_wgs84.modis_ndvi_global.strds.ndvi_16_5600m).
   
 
 # Misc
