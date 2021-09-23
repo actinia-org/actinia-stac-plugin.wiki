@@ -34,7 +34,10 @@
 # Naming convention
   * actinia registers all collections as STRDS = openEO collections
   * Does the datatype needs to be checked? For STAC it is always spatial + temporal + raster. Vector data is not encouraged but could be referenced theoretically
-  * `stac.<stac-instance-id>.rastercube.<stac-collection-id>` Example: stac.element84.strds.sentinel-s2-l2a-cogs (analogues to openeo collection name, e.g. latlong_wgs84.modis_ndvi_global.strds.ndvi_16_5600m).
+  * `stac.<stac-instance-id>.rastercube.<stac-collection-id>` Example: stac.element84.rastercube.sentinel-s2-l2a-cogs (analogue to openeo collection name, e.g. latlong_wgs84.modis_ndvi_global.strds.ndvi_16_5600m).
+    * We need to be able to distinguish between internal data in grassdb and STAC references
+    * Drawback for user to have collection id in external catalog and openEO ID which differs for same collection
+    * instance-id makes sense, also if general and user data are separated in different catalogs
   
 
 # Misc
