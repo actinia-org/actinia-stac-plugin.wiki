@@ -21,7 +21,7 @@ properties = {
     }
 }
 ```
-* which filter format to use depends on the cataloges we will support first
+* which filter format to use (search API or CQL) depends on the cataloges we will support first
 * better to wait a bit because standard for this is currently evolving
 
 * Two approaches:
