@@ -23,6 +23,7 @@ properties = {
 ```
 * which filter format to use (search API or CQL) depends on the cataloges we will support first
 * better to wait a bit because standard for this is currently evolving
+* before "self-implementation" we prefer to use existing tools like pystac-client
 
 * Two approaches:
   * use filter and searches provided by external STAC catalogs
