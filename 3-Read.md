@@ -40,7 +40,7 @@
 * currently, location is determined by openeo-grassgis-driver depending on location of input dataset
   * what, if multiple inputs are used from different locations?
 * currently, user is not allowed to create location, only mapser. Admin is allowed
-  * TODO: enable user to create locations but with limit configurable
+  * TODO: enable user to create locations but with limit configurable -> check if temporary location is possible
 ### possible solutions
 * ~~not nice: change projection in current location on-the-fly~~
 * Analyse input data and decide on this basis, in which location the processing should be done
