@@ -30,6 +30,14 @@
   * Datamodel see here: https://openeo.org/documentation/1.0/developers/api/reference.html#operation/list-collections
     * Further "content extensions" exist (for datacube, EO, SAR; Pointcloud, single file, ..)
     * Here as well: preferred to request original STAC instance and adjust URLs, instead of caching everything. But if Schemata exist in python, they can be validated
+* HTTP PUT to update a collection
+* HTTP DELETE to unregister a collection
+
+# Endpoints `/stac/instances` and `/stac/instances/<instance_id>`
+* HTTP GET
+  * returns a list of all already registered STAC instances / a list of all already registered STAC collections from a certain instance
+* HTTP PUT to update an instance
+* HTTP DELETE to unregister an instance including all related collections
 
 # Naming convention
   * actinia registers all collections as STRDS = openEO collections
