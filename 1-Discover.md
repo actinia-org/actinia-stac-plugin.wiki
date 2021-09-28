@@ -20,8 +20,8 @@
       * before 1.0.0: if licenes + extent exists => collection, else catalog
       * see [best-practices.md#how-to-differentiate-stac-files](https://github.com/radiantearth/stac-spec/blob/master/best-practices.md#how-to-differentiate-stac-files)
   * needed information are stored in redis (stac-instance-id, collections with id, url, openeoID see below in [Naming Convention](https://github.com/mundialis/actinia-stac-plugin/wiki/Discover#naming-convention)
-  * If already exists, remove old references and store again "refresh"
-  * HTTP DELETE also removes all references to a STAC instance. WARNING: if collection URL, then only delete collection URL. TODO: design more finely.
+  * ~~If already exists, remove old references and store again "refresh"~~ --> see HTTP PUT below
+  * ~~HTTP DELETE also removes all references to a STAC instance. WARNING: if collection URL, then only delete collection URL. TODO: design more finely.~~ --> see HTTP DELETE below
 
 # Endpoints `/stac/collections` and `/stac/collections/<collection_id>`
 * HTTP GET
