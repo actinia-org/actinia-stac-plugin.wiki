@@ -25,7 +25,7 @@
 * Type of storage (file mount, S3, copernicus API hub, ...)
   * will be implemented on-demand (first for one example, one after another for different storage types / STAC instances / collections
   * Determined by analyzing path to resource (e.g. content of item.assets.B01.href)
-* Use common band names where possible when registering data [[https://github.com/stac-extensions/eo/#common-band-names|Common band names]]
+* Use [common band names](https://github.com/stac-extensions/eo/#common-band-names) where possible when registering data
   * Implement look-up table for "common not common band names", eg as seen [here](https://earth-search.aws.element84.com/v0/collections/sentinel-s2-l2a/items)
 
 ## Pre-Checks within actinia
