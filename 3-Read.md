@@ -3,13 +3,13 @@
 # Decisions for prototypical implementation
 * location in which to calculate is determined by `load_collection` process from openEO, or user depending on which endpoint is called
 * actinia is responsible for reading in the needed collections, applying filters (space + time) to collect needed items and create the process chain for GRASS GIS
-* see more details for filters [here](https://github.com/mundialis/actinia-stac-plugin/wiki/2-Filter). It is necessary to support the filters first which reduce data size best
+* see more details for filters [here](https://github.com/mundialis/actinia-stac-plugin/wiki/2-Filter). It is necessary to support the filters first, which reduce data size best
 * no development is needed in GRASS GIS
-* r.in.gdal will be used for all imports. actinia will pass information (data location, bands, extent, ...)
-* single scenes are registered directly as STRDS (no mosaic for prototype) -> no real difference for the user, it might take longer and use more storgae space
+* r.in.gdal will be used for all imports. Actinia will pass information (data location, bands, extent, ...)
+* single scenes are registered directly as STRDS (no mosaic for prototype) -> no real difference for the user, it might take longer and use more storage space
 
 # Implementation in actinia
-* STAC will be a new type for importer (`import_descr`)
+* STAC will be a new type of importer (`import_descr`)
 * this needs to be enabled within actinia-core
 * as soon as possible, a dedicated plugin should be called (actinia-stac-plugin or actinia-stac-importer-plugin)
   * plugin should do as much as possible (as little as possible inside actinia-core)
@@ -24,7 +24,7 @@
 * All needed data for retrieving it needs to be in STAC Metadata
 * Type of storage (file mount, S3, copernicus API hub, ...)
   * will be implemented on-demand (first for one example, one after another for different storage types / STAC instances / collections
-  * Determined by analyzing path to resource (e.g. content of item.assets.B01.href)
+  * Determined by analysing path to resource (e.g. content of item.assets.B01.href)
 * Use [common band names](https://github.com/stac-extensions/eo/#common-band-names) where possible when registering data
   * Implement look-up table for "common not common band names", eg as seen [here](https://earth-search.aws.element84.com/v0/collections/sentinel-s2-l2a/items)
 
@@ -51,7 +51,7 @@
       * it is required to do any processing with openEO
       * Default for CRS for BBOX filter is `4326`
       * It is meant to define BBOX for filter, not data, so it could confuse user more than it helps
-      * OpenEO API allows to define it, but can it be also manipulated with web editor?
+      * OpenEO API allows defining it, but can it be also manipulated with web editor?
 
 ## Read data by GRASS GIS or actinia?
 * Should GRASS GIS be able to read STAC?
@@ -76,5 +76,5 @@
 
 ## when / how a mosaic will be build?
 * For prototypical implementation, we focus on single scenes/bands
-* actinia downloads everything, location is determined by `load_collection` (used actinia endpoint) and single szenes are registered directly as STRDS
+* actinia downloads everything, location is determined by `load_collection` (used actinia endpoint) and single scenes are registered directly as STRDS
 
