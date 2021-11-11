@@ -75,6 +75,6 @@
 * => r.in.gdal wins for now. If we have problems in certain use cases later, we can use r.external for them
 
 ## when / how a mosaic will be build?
-* For prototypical implementation, we focus on single szenes/bands
+* For prototypical implementation, we focus on single scenes/bands
 * actinia downloads everything, location is determined by `load_collection` (used actinia endpoint) and single szenes are registered directly as STRDS
 
