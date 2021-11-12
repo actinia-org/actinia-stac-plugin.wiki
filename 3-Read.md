@@ -72,7 +72,7 @@
 * do we need to determine by pixel limit?
   * little extent => r.exernal
   * if gdalinfo is able to read => r.external, else r.in.gdal
-* => r.in.gdal wins for now. If we have problems in certain use cases later, we can use r.external for them
+* => r.in.gdal (r.import) wins for now. If we have problems in certain use cases later, we can use r.external for them
 
 ## when / how a mosaic will be build?
 * For prototypical implementation, we focus on single scenes/bands
