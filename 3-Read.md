@@ -5,7 +5,7 @@
 * actinia is responsible for reading in the needed collections, applying filters (space + time) to collect needed items and create the process chain for GRASS GIS
 * see more details for filters [here](https://github.com/mundialis/actinia-stac-plugin/wiki/2-Filter). It is necessary to support the filters first, which reduce data size best
 * no development is needed in GRASS GIS
-* r.in.gdal will be used for all imports. Actinia will pass information (data location, bands, extent, ...)
+* r.in.gdal (r.import) will be used for all imports. Actinia will pass information (data location, bands, extent, ...)
 * single scenes are registered directly as STRDS (no mosaic for prototype) -> no real difference for the user, it might take longer and use more storage space
 
 # Implementation in actinia
@@ -65,7 +65,7 @@
 * => Decision for actinia-stac-plugin/actinia-stac-importer-plugin
 
 ## How will the data be imported into GRASS GIS?
-* r.in.gdal / r.external / special modules like i.sentinel / viscurl ?
+* r.in.gdal (r.import) / r.external / special modules like i.sentinel / viscurl ?
 * differentiate between storage (mount, local copy for landsat + Sentinel Copernicus, use GDAL for S3)
 * prevent download where possible?
 * where is the data stored? How large are the extents?
