@@ -32,7 +32,7 @@ STAC plugin empowers Actinia with the possibility to organize and access STAC co
     "stac_instance_id":"STAC_Others_2"
 }```
 * _Definition_: Users are allowed to add new instances into their storage capacity.
-This stage of management allow the user to organize the collections by topics, thematics or any level of organization they wish.
+This stage of management allow the user to organize the collections by topics, thematic or any level of organization they wish.
 * **Comments**: For this method the only parameter required is the `stac_instance_id`, This parameter creates an empty space in the REDIS-DB with such ID, on this instance the different collections will be stored.
 
 #### Collections Endpoint
@@ -61,14 +61,14 @@ This stage of management allow the user to organize the collections by topics, t
 #### Collections Endpoint
 
 * _Structure_ : `/api/<version>/stac/collecions/<stac_collection_id>`
-* _Definition_: Users are allowed to delete a collection.The method does not use body to pass the collection id, instead the collection id is given in the URL.
+* _Definition_: Users are allowed to delete a collection. The method does not use body to pass the collection id, instead the collection id is given in the URL.
 * _Retrieval_: 
 * **Comments**: To use this function, the user should specify the delete method and pass the URL
 ***
 
 ## STAC IMPORTER
 
-_**file:src/actinia_core/core/stac_importer_interface.py**_
+_**file:[src/actinia_core/core/stac_exporter_interface.py](https://github.com/mundialis/actinia_core/blob/main/src/actinia_core/core/stac_importer_interface.py)**_
 
 The STAC importer functionality in Actinia CORE works as a bridge between STAC-plugin and Actinia Core. This bridge allow the user to  create process chain taking advantage of the STAC collections stored in the instances.
 
@@ -79,11 +79,11 @@ Additionally, the process chain (body) defined for this endpoint, provide a filt
 In order to translate the STAC format into a GRASS format, the Importer follows the next procedure:
 
 1. * Create an empty STRDS (SpatioTemporal Raster Datasets) database
-1. * Import using \textit{r.import} (GRASS function) all the datasets from the items (Based on the filtering options provided).
+1. * Import using `r.import` (GRASS function) all the datasets from the items (Based on the filtering options provided).
 1. * Register the semantic label provided by asset in the STAC ITEM
 1. * Register the dataset into the STDR - Associating the image date
 
-PC Exmaple: ```
+PC Example: ```
 {
     "list": [{
         "id": "importer_1",
@@ -113,7 +113,7 @@ PC Exmaple: ```
 
 ## STAC EXPORTER
 
-_**file:src/actinia_core/core/stac_exporter_interface.py**_
+_**file:[src/actinia_core/core/stac_exporter_interface.py](https://github.com/mundialis/actinia_core/blob/main/src/actinia_core/core/stac_exporter_interface.py)**_
 
 The STAC exporter functionality in Actinia Core contributes to the formats of exportation. Once the metadata STAC option is defined in the process chain, the process is initialized by creating a result STAC catalog (just the first time) in the user cache. The Catalog will contain all the STAC items created.
 
@@ -121,7 +121,7 @@ The STAC item is crated and fed with all the metadata from the raster file (only
 
 The export function makes a whole analysis of the resource by extracting diverse elements of metadata such as projections, BBOX, geometry, datetime, epsg, gds, transform parameters, number of no data, spatial resolution, data type. In addition, the process add more information such as the software, the level of processing, the facility and STAC extension used for the Item construction.
 
-PC Exmaple: ```
+PC Example: ```
 {
     "1": {
         "module": "g.region",
@@ -163,7 +163,7 @@ PC Exmaple: ```
 ***
 ## STAC IN OpenEO
 
-_**modified file:src/openeo_grass_gis_driver/actinia_processing/load_collection_process.py, src/openeo_grass_gis_driver/actinia_processing/base.py**_
+_**modified file[:src/openeo_grass_gis_driver/actinia_processing/load_collection_process.py](https://github.com/Open-EO/openeo-grassgis-driver/blob/main/src/openeo_grass_gis_driver/actinia_processing/load_collection_process.py), [src/openeo_grass_gis_driver/actinia_processing/base.py](https://github.com/Open-EO/openeo-grassgis-driver/blob/main/src/openeo_grass_gis_driver/actinia_processing/base.py)**_
 
  Once the development part in Actinia was concluded, subsequently action was integrating the capability inside OpenEO-grass-driver. In order to fulfill the requirement, the process of development implied finding some ways around for STAC item data.\\
  
