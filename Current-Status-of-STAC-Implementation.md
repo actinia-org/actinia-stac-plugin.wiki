@@ -96,8 +96,7 @@ The export function makes a whole analysis of the resource by extracting diverse
 ***
 ## STAC IN OpenEO
 
-_**modified file:src/openeo_grass_gis_driver/actinia_processing/load_collection_process.py**_
-_**modified file:src/openeo_grass_gis_driver/actinia_processing/base.py**_
+_**modified file:src/openeo_grass_gis_driver/actinia_processing/load_collection_process.py, src/openeo_grass_gis_driver/actinia_processing/base.py**_
 
  Once the development part in Actinia was concluded, subsequently action was integrating the capability inside OpenEO-grass-driver. In order to fulfill the requirement, the process of development implied finding some ways around for STAC item data.\\
  
