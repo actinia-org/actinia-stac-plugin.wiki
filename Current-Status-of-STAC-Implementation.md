@@ -161,8 +161,7 @@ PC Exmaple: ```
         "overwrite": false,
         "verbose": true
     }
-}
-```
+}```
 ***
 ## STAC IN OpenEO
 
