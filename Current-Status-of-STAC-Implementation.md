@@ -122,16 +122,15 @@ The STAC item is crated and fed with all the metadata from the raster file (only
 The export function makes a whole analysis of the resource by extracting diverse elements of metadata such as projections, BBOX, geometry, datetime, epsg, gds, transform parameters, number of no data, spatial resolution, data type. In addition, the process add more information such as the software, the level of processing, the facility and STAC extension used for the Item construction.
 
 PC Example: ```
-{
-    "1": {
+{ 
+    "list":[{
         "module": "g.region",
         "inputs": {
             "raster": "elevation@PERMANENT"
         },
         "flags": "p",
         "verbose": true
-    },
-    "2": {
+    },{
         "module": "r.slope.aspect",
         "inputs": {
             "elevation": "elevation@PERMANENT",
@@ -158,7 +157,8 @@ PC Example: ```
         "flags": "a",
         "overwrite": false,
         "verbose": true
-    }
+    }]
+}
 }```
 ***
 ## STAC IN OpenEO
