@@ -110,8 +110,8 @@ PC Exmaple: ```
         ]
     }],
     "version": 1
-}
-```
+}```
+
 ***
 ## STAC EXPORTER
 
