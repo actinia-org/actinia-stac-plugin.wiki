@@ -171,13 +171,13 @@ _**modified file:src/openeo_grass_gis_driver/actinia_processing/load_collection_
  
 It is noteworthy to mention that as the STAC naming structure did not follow the same logic as the GRASS dataset naming, inside the base.py it was required to insert STAC data type as an option for GRASS datatype and settle as fixed location for it.
 
+***
 ## Comment for Improvements
 
 ### POST Method
 * When a new collection is injected to the instance, it would be useful to validate the links of the ITEMS, thereupon the item fetching will be somehow warranted
 
 * Support relative endpoints as well as manage `.json` ending endpoints 
-
 
 ### STAC Importer
 
