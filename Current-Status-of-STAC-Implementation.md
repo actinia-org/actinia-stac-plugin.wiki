@@ -33,7 +33,6 @@ STAC plugin empowers Actinia with the possibility to organize and access STAC co
 }```
 * _Definition_: Users are allowed to add new instances into their storage capacity.
 This stage of management allow the user to organize the collections by topics, thematics or any level of organization they wish.
-* _Retrieval_: 
 * **Comments**: For this method the only parameter required is the `stac_instance_id`, This parameter creates an empty space in the REDIS-DB with such ID, on this instance the different collections will be stored.
 
 #### Collections Endpoint
@@ -112,7 +111,6 @@ PC Exmaple: ```
     "version": 1
 }```
 
-***
 ## STAC EXPORTER
 
 _**file:src/actinia_core/core/stac_exporter_interface.py**_
@@ -169,6 +167,23 @@ _**modified file:src/openeo_grass_gis_driver/actinia_processing/load_collection_
 
  Once the development part in Actinia was concluded, subsequently action was integrating the capability inside OpenEO-grass-driver. In order to fulfill the requirement, the process of development implied finding some ways around for STAC item data.\\
  
- The current logic establish in OpenEO-grass-driver is based on the management of GRASS data types.Therefore, the reading and importing of the STAC items (JSON files not part of the GRASS Datatype) inside the openEO processes, required to the registration of STAC Items into STRDS. Once the process was defined inside the load\_collection\_process.py file, the process was able to run.\\
+ The current logic establish in OpenEO-grass-driver is based on the management of GRASS data types. Therefore, the reading and importing of the STAC items (JSON files not part of the GRASS Datatype) inside the openEO processes, required to the registration of STAC Items into STRDS. Once the process was defined inside the load\_collection\_process.py file, the process was able to run.\\
  
- it is noteworthy to mention that as the STAC naming structure did not follow the same logic as the GRASS dataset naming, inside the base.py it was required to insert STAC data type as an option for GRASS datatype and settle as fixed location for it.
+It is noteworthy to mention that as the STAC naming structure did not follow the same logic as the GRASS dataset naming, inside the base.py it was required to insert STAC data type as an option for GRASS datatype and settle as fixed location for it.
+
+## Comment for Improvements
+
+### POST Method
+* When a new collection is injected to the instance, it would be useful to validate the links of the ITEMS, thereupon the item fetching will be somehow warranted
+
+* Support relative endpoints as well as manage `.json` ending endpoints 
+
+
+### STAC Importer
+
+* Reduce the complexity of the workflow -  currently it applies 4 steps to create the STRDS database
+* When the link of a `STAC ITEM` downgrade is, would be great to check in the `root` and update the collection to make some validation to fetch the element.
+
+### STAC Exporter
+
+* Modify the endpoints for `catalog` and `items` following the Actinia structure, deleting the `catalog.json` and `<item_id>.json` url
