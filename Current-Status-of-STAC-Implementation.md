@@ -28,9 +28,9 @@ STAC plugin empowers Actinia with the possibility to organize and access STAC co
 
 
 * _Structure_ : `/api/<version>/stac/instances`
-* _Body_: `{`
-    `"stac_instance_id":"STAC_Others_2"`
-`}`
+* _Body_: ```{
+    "stac_instance_id":"STAC_Others_2"
+}```
 * _Definition_: Users are allowed to add new instances into their storage capacity.
 This stage of management allow the user to organize the collections by topics, thematics or any level of organization they wish.
 * _Retrieval_: 
@@ -40,10 +40,10 @@ This stage of management allow the user to organize the collections by topics, t
 
 
 * _Structure_ : `/api/<version>/stac/collecions`
-* _Body_: `{`
-    `"stac_instance_id":"STAC_Others_2",`
-    `"stac_url": "https://earth-search.aws.element84.com/v0/collections/sentinel-s2-l2a"`
-`}`
+* _Body_: ```{
+    "stac_instance_id":"STAC_Others_2",
+    "stac_url": "https://earth-search.aws.element84.com/v0/collections/sentinel-s2-l2a"
+}```
 * _Definition_: Users are allowed to add new Collections into one instance. This stage of management allow the user to add the collections to the instance thought the shown body in the example.
 * _Retrieval_: 
 * **Comments**: The ID in the STAC Collection (JSON Document) cached is modified and assigned to a new internal structured designed for Actinia (stac.<stac_instance_id>.rastercube.<stac_collection_id>)
@@ -83,6 +83,35 @@ In order to translate the STAC format into a GRASS format, the Importer follows 
 1. * Import using \textit{r.import} (GRASS function) all the datasets from the items (Based on the filtering options provided).
 1. * Register the semantic label provided by asset in the STAC ITEM
 1. * Register the dataset into the STDR - Associating the image date
+
+PC Exmaple: ```
+{
+    "list": [{
+        "id": "importer_1",
+        "module": "importer",
+        "inputs": [{
+            "import_descr": {
+                "source": "stac.STAC_Others_2.rastercube.sentinel-s2-l2a",
+                "type": "stac",
+                "semantic_label": [],
+                "extent": {
+                    "spatial": {
+                        "bbox": [[30.1918571065124,-16.3692458600817,4834039161154,-0.2636709443366629]]
+                    },
+                    "temporal":{
+                        "interval": [["2020-02-09", "2020-09-12"]]
+                    }
+                },
+                "filter": {}
+            },
+            "param": "map",
+            "value": "sentinel-s2-l2a"
+        }
+        ]
+    }],
+    "version": 1
+}
+```
 ***
 ## STAC EXPORTER
 
@@ -92,7 +121,48 @@ The STAC exporter functionality in Actinia Core contributes to the formats of ex
 
 The STAC item is crated and fed with all the metadata from the raster file (only format supported at the moment). As a noteworthy status, all the exported sources are stored in a configurable folder. The process creates a temporal file as the export function is defined as an ephemeral process\\
 
-The export function makes a whole analysis of the resource by extracting diverse elements of metadata such as projections, BBOX, geometry, datetime, epsg, gds, transform parameters, number of nodata, spatial resolution, data type. In addition, the process add more information such as the software, the level of processing, the facility and STAC extension used for the Item construction.
+The export function makes a whole analysis of the resource by extracting diverse elements of metadata such as projections, BBOX, geometry, datetime, epsg, gds, transform parameters, number of no data, spatial resolution, data type. In addition, the process add more information such as the software, the level of processing, the facility and STAC extension used for the Item construction.
+
+PC Exmaple: ```
+{
+    "1": {
+        "module": "g.region",
+        "inputs": {
+            "raster": "elevation@PERMANENT"
+        },
+        "flags": "p",
+        "verbose": true
+    },
+    "2": {
+        "module": "r.slope.aspect",
+        "inputs": {
+            "elevation": "elevation@PERMANENT",
+            "format": "degrees",
+            "min_slope": "0.0"
+        },
+        "outputs": {
+            "aspect": {
+                "name": "my_aspect"
+            },
+            "slope": {
+                "name": "my_slope",
+                "export": {
+                    "format": "GTiff",
+                    "type": "raster"
+                },
+                "metadata":{
+                        "format": "STAC",
+                        "type": "metadata",
+                        "output_layer": "stac_result"
+                }
+            }
+        },
+        "flags": "a",
+        "overwrite": false,
+        "verbose": true
+    }
+}
+```
 ***
 ## STAC IN OpenEO
 
