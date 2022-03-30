@@ -28,9 +28,12 @@ STAC plugin empowers Actinia with the possibility to organize and access STAC co
 
 
 * _Structure_ : `/api/<version>/stac/instances`
-* _Body_: ```{
+* _Body_: 
+``` json 
+{
     "stac_instance_id":"STAC_Others_2"
-}```
+}
+```
 * _Definition_: Users are allowed to add new instances into their storage capacity.
 This stage of management allow the user to organize the collections by topics, thematic or any level of organization they wish.
 * **Comments**: For this method the only parameter required is the `stac_instance_id`, This parameter creates an empty space in the REDIS-DB with such ID, on this instance the different collections will be stored.
@@ -39,10 +42,13 @@ This stage of management allow the user to organize the collections by topics, t
 
 
 * _Structure_ : `/api/<version>/stac/collecions`
-* _Body_: ```{
+* _Body_: 
+``` json
+{
     "stac_instance_id":"STAC_Others_2",
     "stac_url": "https://earth-search.aws.element84.com/v0/collections/sentinel-s2-l2a"
-}```
+}
+```
 * _Definition_: Users are allowed to add new Collections into one instance. This stage of management allow the user to add the collections to the instance thought the shown body in the example.
 * _Retrieval_: 
 * **Comments**: The ID in the STAC Collection (JSON Document) cached is modified and assigned to a new internal structured designed for Actinia (stac.<stac_instance_id>.rastercube.<stac_collection_id>)
@@ -83,7 +89,8 @@ In order to translate the STAC format into a GRASS format, the Importer follows 
 1. * Register the semantic label provided by asset in the STAC ITEM
 1. * Register the dataset into the STDR - Associating the image date
 
-PC Example: ```
+PC Example:
+``` json
 {
     "list": [{
         "id": "importer_1",
@@ -109,7 +116,8 @@ PC Example: ```
         ]
     }],
     "version": 1
-}```
+}
+```
 
 ## STAC EXPORTER
 
@@ -121,7 +129,8 @@ The STAC item is crated and fed with all the metadata from the raster file (only
 
 The export function makes a whole analysis of the resource by extracting diverse elements of metadata such as projections, BBOX, geometry, datetime, epsg, gds, transform parameters, number of no data, spatial resolution, data type. In addition, the process add more information such as the software, the level of processing, the facility and STAC extension used for the Item construction.
 
-PC Example: ```
+PC Example: 
+``` json
 { 
     "list":[{
         "module": "g.region",
@@ -159,7 +168,7 @@ PC Example: ```
         "verbose": true
     }]
 }
-}```
+```
 ***
 ## STAC IN OpenEO
 
