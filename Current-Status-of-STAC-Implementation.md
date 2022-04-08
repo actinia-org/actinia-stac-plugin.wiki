@@ -131,42 +131,42 @@ The export function makes a whole analysis of the resource by extracting diverse
 
 PC Example: 
 ``` json
-{ 
-    "list":[{
-        "module": "g.region",
-        "inputs": {
-            "raster": "elevation@PERMANENT"
-        },
-        "flags": "p",
-        "verbose": true
-    },{
-        "module": "r.slope.aspect",
-        "inputs": {
-            "elevation": "elevation@PERMANENT",
-            "format": "degrees",
-            "min_slope": "0.0"
-        },
-        "outputs": {
-            "aspect": {
-                "name": "my_aspect"
-            },
-            "slope": {
-                "name": "my_slope",
-                "export": {
-                    "format": "GTiff",
-                    "type": "raster"
+{
+    "list":[
+        {
+            "module": "r.slope.aspect",
+            "id": "r_slope_aspect_1",
+            "inputs": [
+                {
+                    "param": "elevation",
+                    "value": "elevation@PERMANENT"
                 },
-                "metadata":{
-                        "format": "STAC",
-                        "type": "metadata",
-                        "output_layer": "stac_result"
+                {
+                    "param": "format",
+                    "value": "degrees"
+                },
+                {
+                    "param": "min_slope",
+                    "value": "0.0"
                 }
-            }
-        },
-        "flags": "a",
-        "overwrite": false,
-        "verbose": true
-    }]
+            ],
+            "outputs": [
+                {
+                    "param": "slope",
+                    "value": "elevation",
+                    "export": {
+                        "format": "GTiff",
+                        "type": "raster"
+                    },
+                    "metadata":{
+                        "format": "STAC"
+                    }
+                }
+            ],
+            "flags": "a"
+        }
+    ],
+    "version": "1"
 }
 ```
 ***
