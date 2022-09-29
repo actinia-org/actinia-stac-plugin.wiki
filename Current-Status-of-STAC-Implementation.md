@@ -16,7 +16,7 @@ STAC plugin empowers Actinia with the possibility to organize and access STAC co
 
 #### Collections Endpoint
 
-* _Structure_ : `/api/<version>/stac/collecions` or `/api/<version>/stac/collecions/<stac_collection_id>`
+* _Structure_ : `/api/<version>/stac/collections` or `/api/<version>/stac/collections/<stac_collection_id>`
 * _Definition_: Users can get the list of all collections as well as access the content of specific collection using the right ID structure. When the user access a specific Collection, the JSON of the collection is display as the same as it is established in the root URL.
 * _Retrieval_: 
 * **Comments**: The ID of the collections is change on the fly and adjusted to Actinia naming structure
@@ -41,7 +41,7 @@ This stage of management allow the user to organize the collections by topics, t
 #### Collections Endpoint
 
 
-* _Structure_ : `/api/<version>/stac/collecions`
+* _Structure_ : `/api/<version>/stac/collections`
 * _Body_: 
 ``` json
 {
@@ -66,7 +66,7 @@ This stage of management allow the user to organize the collections by topics, t
 
 #### Collections Endpoint
 
-* _Structure_ : `/api/<version>/stac/collecions/<stac_collection_id>`
+* _Structure_ : `/api/<version>/stac/collections/<stac_collection_id>`
 * _Definition_: Users are allowed to delete a collection. The method does not use body to pass the collection id, instead the collection id is given in the URL.
 * _Retrieval_: 
 * **Comments**: To use this function, the user should specify the delete method and pass the URL
